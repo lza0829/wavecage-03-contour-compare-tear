@@ -10,6 +10,8 @@ data-live/
 *.log
 .DS_Store
 cpp/build/
+cpp/build-normal/
+cpp/build-asan/
 frontend/dist/
 *.o
 *.a

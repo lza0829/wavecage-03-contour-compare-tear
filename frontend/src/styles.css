@@ -500,6 +500,83 @@ body {
 .checks li.ok { color: var(--ok); border-color: #9dceb6; }
 .checks li.bad { color: var(--bad); border-color: #e0a8a8; }
 
+/* —— 修复波次：模态灯点 / 全量抽样格 / 同轮灯色钩子 —— */
+.case-list .t {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.case-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #556178;
+  flex: 0 0 auto;
+}
+
+.case-dot.ok {
+  background: var(--filament);
+  box-shadow: 0 0 8px var(--glow);
+}
+
+.case-dot.bad {
+  background: #e36a6a;
+  box-shadow: 0 0 8px rgba(227, 106, 106, 0.45);
+}
+
+.sample-strip .sample-cell {
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+
+.sample-strip .idx {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--mute);
+  letter-spacing: 0.02em;
+}
+
+.sample-strip b {
+  font-size: 0.82rem;
+  line-height: 1.2;
+  word-break: break-all;
+}
+
+.gate-case {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.1rem 0.1rem 0.25rem;
+  font-size: 0.82rem;
+  color: #cdd6e6;
+}
+
+.gate-note {
+  background: transparent;
+  color: #93a0b8;
+  border-left-color: #3a7a5c;
+}
+
+.export-lamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 0.5rem;
+}
+
+.export-lamps .lamp {
+  color: #334039;
+}
+
+.drill-lights {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+  color: #46544c;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 980px) {
   .lab {
     grid-template-columns: 1fr;

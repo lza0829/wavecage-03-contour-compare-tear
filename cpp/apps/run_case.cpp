@@ -2,6 +2,7 @@
 #include "wavecage/runner.hpp"
 
 #include <cstdlib>
+#include <iomanip>
 #include <iostream>
 #include <string>
 
@@ -32,6 +33,8 @@ static void print_kv(const wavecage::RunReport& r, const wavecage::CaseSpec& c) 
   std::cout << "越界写=" << (r.oob_triggered ? "是" : "否") << "\n";
   std::cout << "格点数=" << r.final_u.size() << "\n";
   std::cout << "摘要=" << r.summary_zh << "\n";
+  // 位移表是最后一行：提高有效数字至 12 位，保证后端抽样与前端格值可逐值核对。
+  std::cout << std::setprecision(12);
   std::cout << "位移表=";
   for (size_t i = 0; i < r.final_u.size(); ++i) {
     if (i) std::cout << ",";
